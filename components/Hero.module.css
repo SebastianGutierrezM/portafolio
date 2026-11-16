@@ -14,14 +14,15 @@
   opacity: 0.55;
 }
 
-/* figure: monogram + portrait, anchored to the bottom right */
+/* figure: monogram centered on the right side */
 .figure {
-  --w: min(64vw, 128svh);
+  --w: min(54vw, 80svh);
   position: absolute;
-  right: -5vw;
-  bottom: 0;
+  right: clamp(1vw, 3vw, 4vw);
+  top: 50%;
+  transform: translateY(-50%);
   width: var(--w);
-  aspect-ratio: 2862 / 1974;
+  aspect-ratio: 954 / 658;
   z-index: 1;
 }
 .mark {
@@ -139,7 +140,7 @@
   }
 }
 @keyframes drift {
-  to { transform: translateY(9%) scale(1.04); }
+  to { transform: translateY(-42%) scale(1.04); }
 }
 @keyframes driftCopy {
   to { transform: translateY(-22%); }
@@ -147,9 +148,11 @@
 
 @media (max-width: 760px) {
   .figure {
-    --w: 132vw;
-    right: -26vw;
-    bottom: 21svh;
+    --w: 110vw;
+    right: -14vw;
+    top: 36%;
+    bottom: auto;
+    transform: translateY(-50%);
   }
   .scrim {
     display: block;
