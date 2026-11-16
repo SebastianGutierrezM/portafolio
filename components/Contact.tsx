@@ -83,9 +83,9 @@ export default function Contact({ lang }: { lang: Lang }) {
       <footer className={s.footer}>
         <p className="mono">{t.clock} <span className={s.time}>{clock ?? "··:··"}</span></p>
         <ul className={s.links}>
-          <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">{t.linkedin}<Arrow /></a></li>
+          <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{t.linkedin}<Arrow /></a></li>
           <li><a href={CONTACT.cv} download>{t.cv}<Arrow down /></a></li>
-          <li><a href={`tel:+${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a></li>
+          <li><a href={`https://wa.me/${CONTACT.phoneE164}`} target="_blank" rel="noopener noreferrer">WhatsApp: {CONTACT.whatsappHandle}<Arrow /></a></li>
         </ul>
         <p className={`mono ${s.legal}`}>
           <span>© {new Date().getFullYear()} Sebastián Gutiérrez Martín · {t.rights}</span>
