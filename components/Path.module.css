@@ -39,6 +39,12 @@
   padding: clamp(18px, 2.4vw, 30px) 0;
   list-style: none;
   cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
 }
 .row::-webkit-details-marker {
   display: none;
@@ -60,12 +66,16 @@
   font-weight: 500;
   color: var(--muted);
 }
-details .row:hover .role,
-details[open] .role {
+.row:hover .role,
+.row[data-open="true"] .role {
   color: var(--accent-text);
 }
-details .row:hover .role {
+.row:hover .role {
   translate: 10px 0;
+}
+.row:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
 }
 .plus {
   position: relative;
@@ -81,19 +91,39 @@ details .row:hover .role {
   inset: 8px 0 auto 0;
   height: 2px;
   background: currentColor;
-  transition: rotate 0.35s var(--ease);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
 }
 .plus::after {
-  rotate: 90deg;
+  transform: rotate(90deg);
 }
-details[open] .plus::after {
-  rotate: 0deg;
+.row[data-open="true"] .plus::after {
+  transform: rotate(0deg);
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contentWrapper[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.inner {
+  overflow: hidden;
 }
 .body {
   display: grid;
   grid-template-columns: minmax(110px, 0.9fr) 4fr 32px;
   gap: 16px;
   padding-bottom: clamp(20px, 3vw, 36px);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contentWrapper[data-open="true"] .body {
+  opacity: 1;
+  transform: translateY(0);
 }
 .kind {
   color: var(--muted);
