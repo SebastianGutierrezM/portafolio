@@ -1,0 +1,177 @@
+/* Native 400svh runway with a sticky frame. Only the frame clips: an overflow on the runway would break sticky. */
+.runway {
+  position: relative;
+  height: 400svh;
+  background: var(--amber);
+}
+.frame {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+.skip {
+  position: absolute;
+  top: auto;
+  left: 12px;
+  margin-top: 12px;
+  transform: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.skip:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* base layer */
+.base {
+  position: absolute;
+  inset: 0;
+}
+.collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+.collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.collage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 66%, transparent);
+}
+.question {
+  position: absolute;
+  bottom: clamp(20px, 6svh, 72px);
+  left: var(--gutter);
+  right: var(--gutter);
+  text-align: right;
+  font-size: clamp(3rem, min(12.5vw, 24svh), 13rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+.question span {
+  display: block;
+}
+
+/* two identical skewed grids */
+.grid {
+  position: absolute;
+  top: 0;
+  left: -17%;
+  width: 134%;
+  height: 100%;
+  display: grid;
+  transform: skewX(-9.2deg);
+  transform-origin: center;
+  pointer-events: none;
+}
+.cell {
+  position: relative;
+  overflow: hidden;
+  margin: -0.5px;
+}
+.cell i {
+  position: absolute;
+  inset: -0.5px;
+  transform: translate3d(0, 110%, 0);
+  will-change: transform;
+}
+.primary i {
+  background: var(--amber);
+}
+.accent i {
+  background: var(--fg);
+}
+
+/* next screen content */
+.next {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: var(--graphite);
+  pointer-events: none;
+}
+.heading {
+  position: absolute;
+  top: calc(var(--header-h) + clamp(8px, 3svh, 40px));
+  left: var(--gutter);
+  font-size: clamp(3.4rem, min(15vw, 30svh), 16rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+}
+.photoWrap {
+  position: absolute;
+  right: clamp(24px, 7vw, 120px);
+  bottom: clamp(24px, 8svh, 96px);
+  width: min(36vw, 58svh);
+  rotate: 5deg;
+}
+.photo {
+  aspect-ratio: 1;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(34, 34, 34, 0.35);
+  will-change: transform;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* header switches to ink colours once the panels have covered the top of the frame */
+.toneZone {
+  position: absolute;
+  top: calc((100% - 100svh) * 0.9);
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+}
+
+@media (orientation: portrait), (max-width: 1023px) {
+  .collage {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .photoWrap {
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+    bottom: clamp(32px, 9svh, 96px);
+    width: min(80vw, 46svh * 1.4);
+    rotate: -4deg;
+  }
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+:global(html[data-motion="reduce"]) .runway {
+  height: auto;
+}
+:global(html[data-motion="reduce"]) .frame {
+  position: relative;
+  background: var(--amber);
+}
+:global(html[data-motion="reduce"]) .base,
+:global(html[data-motion="reduce"]) .grid {
+  display: none;
+}
+:global(html[data-motion="reduce"]) .next {
+  opacity: 1;
+}
+:global(html[data-motion="reduce"]) .toneZone {
+  top: 0;
+}

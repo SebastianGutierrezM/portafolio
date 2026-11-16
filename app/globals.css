@@ -1,0 +1,161 @@
+/* Tokens. The theme follows the device (prefers-color-scheme); there is no manual switch. */
+:root {
+  color-scheme: light dark;
+  --amber: #ffa500;
+  --graphite: #222222;
+  --ivory: #f4efe6;
+
+  /* light: "the studio by day" */
+  --bg: #f4efe6;
+  --bg-2: #e9e2d4;
+  --fg: #1c1b1a;
+  --muted: #6b675f;
+  --faint: rgba(28, 27, 26, 0.16);
+  --line: rgba(28, 27, 26, 0.14);
+  --accent-text: #9a5a00; /* amber dark enough for small text on ivory */
+  --logo-s: var(--graphite);
+  --logo-g: var(--amber);
+  --stage: #e7e0d2;
+  --shade: #cfc6b4;
+  --shade-strength: 0.5;
+  --grid-line: #b9b0a0;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --gutter: clamp(16px, 4vw, 56px);
+  --header-h: 72px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* dark: "the room with the lights off" */
+    --bg: #0b0b0c;
+    --bg-2: #151516;
+    --fg: #f4efe6;
+    --muted: #96938d;
+    --faint: rgba(244, 239, 230, 0.18);
+    --line: rgba(244, 239, 230, 0.14);
+    --accent-text: #ffa500;
+    --logo-s: var(--ivory);
+    --stage: #0b0b0c;
+    --shade: #0f0f0f;
+    --shade-strength: 0.8;
+    --grid-line: #3a3a3c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, ol, figure, dl, dd {
+  margin: 0;
+}
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--amber);
+  color: var(--graphite);
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--graphite);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+html[data-motion="reduce"] {
+  scroll-behavior: auto;
+}
+/* before motion-init.js has run, honour the OS setting for CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) *,
+  html:not([data-motion]) *::before,
+  html:not([data-motion]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+@media all {
+  html[data-motion="reduce"] *,
+  html[data-motion="reduce"] *::before,
+  html[data-motion="reduce"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

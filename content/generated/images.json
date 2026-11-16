@@ -1,0 +1,288 @@
+{
+  "_personal": {
+    "cutout": {
+      "src": "/img/me-cutout.webp",
+      "w": 1612,
+      "h": 1700
+    },
+    "photo": {
+      "src": "/img/me.webp",
+      "w": 1000,
+      "h": 1000
+    },
+    "powerbi": {
+      "src": "/img/powerbi.webp",
+      "w": 1600,
+      "h": 900
+    },
+    "social": {
+      "src": "/img/social.webp",
+      "w": 1400,
+      "h": 1400
+    }
+  },
+  "bizp": {
+    "screens": [
+      {
+        "src": "/img/projects/bizp/01.webp",
+        "w": 2000,
+        "h": 1125,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/bizp/02.webp",
+        "w": 1920,
+        "h": 1080,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/bizp/03.webp",
+        "w": 1920,
+        "h": 1080,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/bizp/04.webp",
+        "w": 1920,
+        "h": 1204,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/bizp/05.webp",
+        "w": 1500,
+        "h": 1200,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/bizp/06.webp",
+        "w": 2000,
+        "h": 1300,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/bizp/07.webp",
+        "w": 1600,
+        "h": 5954,
+        "kind": "long"
+      }
+    ],
+    "cover": {
+      "src": "/img/covers/bizp.webp",
+      "w": 1600,
+      "h": 1000
+    }
+  },
+  "coren": {
+    "screens": [
+      {
+        "src": "/img/projects/coren/01.webp",
+        "w": 2000,
+        "h": 986,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/coren/02.webp",
+        "w": 2000,
+        "h": 986,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/coren/03.webp",
+        "w": 2000,
+        "h": 986,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/coren/04.webp",
+        "w": 2000,
+        "h": 986,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/coren/05.webp",
+        "w": 2000,
+        "h": 986,
+        "kind": "wide"
+      }
+    ],
+    "cover": {
+      "src": "/img/covers/coren.webp",
+      "w": 1600,
+      "h": 1000
+    }
+  },
+  "phylax": {
+    "screens": [
+      {
+        "src": "/img/projects/phylax/01.webp",
+        "w": 390,
+        "h": 844,
+        "kind": "phone"
+      },
+      {
+        "src": "/img/projects/phylax/02.webp",
+        "w": 780,
+        "h": 1688,
+        "kind": "phone"
+      },
+      {
+        "src": "/img/projects/phylax/03.webp",
+        "w": 780,
+        "h": 1688,
+        "kind": "phone"
+      },
+      {
+        "src": "/img/projects/phylax/04.webp",
+        "w": 780,
+        "h": 1688,
+        "kind": "phone"
+      },
+      {
+        "src": "/img/projects/phylax/05.webp",
+        "w": 780,
+        "h": 1688,
+        "kind": "phone"
+      },
+      {
+        "src": "/img/projects/phylax/06.webp",
+        "w": 780,
+        "h": 1688,
+        "kind": "phone"
+      },
+      {
+        "src": "/img/projects/phylax/07.webp",
+        "w": 780,
+        "h": 1688,
+        "kind": "phone"
+      },
+      {
+        "src": "/img/projects/phylax/08.webp",
+        "w": 390,
+        "h": 844,
+        "kind": "phone"
+      }
+    ],
+    "cover": {
+      "src": "/img/covers/phylax.webp",
+      "w": 1600,
+      "h": 1000
+    }
+  },
+  "nexus": {
+    "screens": [
+      {
+        "src": "/img/projects/nexus/01.webp",
+        "w": 1920,
+        "h": 1080,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/nexus/02.webp",
+        "w": 1920,
+        "h": 1080,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/nexus/03.webp",
+        "w": 1920,
+        "h": 1080,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/nexus/04.webp",
+        "w": 1920,
+        "h": 1080,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/nexus/05.webp",
+        "w": 1920,
+        "h": 1080,
+        "kind": "wide"
+      }
+    ],
+    "cover": {
+      "src": "/img/covers/nexus.webp",
+      "w": 1600,
+      "h": 1000
+    }
+  },
+  "upit": {
+    "screens": [
+      {
+        "src": "/img/projects/upit/01.webp",
+        "w": 1440,
+        "h": 1024,
+        "kind": "wide"
+      },
+      {
+        "src": "/img/projects/upit/02.webp",
+        "w": 2000,
+        "h": 1422,
+        "kind": "wide"
+      }
+    ],
+    "cover": {
+      "src": "/img/covers/upit.webp",
+      "w": 1600,
+      "h": 1000
+    }
+  },
+  "jerico": {
+    "screens": [
+      {
+        "src": "/img/projects/jerico/01.webp",
+        "w": 2000,
+        "h": 1200,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/jerico/02.webp",
+        "w": 1197,
+        "h": 625,
+        "kind": "logo"
+      },
+      {
+        "src": "/img/projects/jerico/03.webp",
+        "w": 2000,
+        "h": 1334,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/jerico/04.webp",
+        "w": 2000,
+        "h": 1334,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/jerico/05.webp",
+        "w": 2000,
+        "h": 1310,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/jerico/06.webp",
+        "w": 2000,
+        "h": 1500,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/jerico/07.webp",
+        "w": 900,
+        "h": 383,
+        "kind": "photo"
+      },
+      {
+        "src": "/img/projects/jerico/08.webp",
+        "w": 2000,
+        "h": 1334,
+        "kind": "photo"
+      }
+    ],
+    "cover": {
+      "src": "/img/covers/jerico.webp",
+      "w": 1600,
+      "h": 1000
+    }
+  }
+}
