@@ -7,17 +7,24 @@ export const isLang = (v: string): v is Lang => (LANGS as readonly string[]).inc
 
 export const CONTACT = {
   email: "sevargasm@gmail.com",
+  whatsappHandle: "@sebas.vargasm",
   phoneDisplay: "+57 300 702 1081",
   phoneE164: "573007021081",
-  linkedin: "https://www.linkedin.com/in/sebastian-gutierrez-martin",
+  linkedin: "https://www.linkedin.com/in/sebastian-gutierrez-martin/",
   cv: "/cv/Sebastian_Gutierrez_CV.pdf",
   city: "Bogotá, Colombia",
   timeZone: "America/Bogota",
 } as const;
 
 export const TOOLS = [
-  "Figma", "Photoshop", "Illustrator", "Premiere", "InDesign", "Animate",
-  "Articulate", "WordPress", "Power BI", "React.js", "JavaScript",
+  "Figma",
+  "Suite de Adobe",
+  "WordPress",
+  "Motion Graphics",
+  "After Effects",
+  "UX / UI",
+  "Premiere",
+  "Web Design",
 ] as const;
 
 /** Manifesto: plain strings are words; { k } marks a highlighted phrase. */
@@ -35,8 +42,8 @@ export type Dict = {
   path: {
     label: string; title: string; jobs: Job[];
     eduLabel: string; studies: Study[];
-    certLabel: string; certOrg: string; certs: { date: string; name: string }[];
-    langLabel: string; langs: string; toolsLabel: string;
+    certLabel: string; certOrg?: string; certs: { date: string; name: string }[];
+    langLabel?: string; langs?: string; toolsLabel: string;
   };
   disciplines: { label: string; title: string; items: Discipline[] };
   work: { label: string; title: string; hint: string; open: string; center: string; of: string; listLabel: string };
@@ -82,18 +89,19 @@ const es: Dict = {
     title: "Dónde he trabajado",
     jobs: [
       {
-        years: "2023 — hoy", role: "Diseñador UX & UI", org: "BICODE", kind: "Tiempo completo · Bogotá",
+        years: "2023 — hoy", role: "Diseñador Gráfico", org: "BICODE", kind: "Tiempo completo · Bogotá",
         points: [
-          "Creación de múltiples marcas con su respectivo branding",
-          "Prototipos y mock-ups para sitios web y aplicaciones (UI)",
+          "Motion graphics, edición de video y animación para campañas y medios digitales",
+          "Creación de contenido visual y piezas multimedia con modelos de inteligencia artificial generativa",
+          "Prototipado, interfaces interactivas y desarrollo ágil asistido por herramientas de código e IA (Codex, Claude Code)",
+          "Creación de múltiples marcas con su respectivo branding y sistemas gráficos",
           "Diseño y desarrollo de sitios en WordPress",
-          "Implementación de diseño en reportes de Power BI",
-          "Diseño y edición de contenido para redes sociales",
+          "Implementación de diseño en interfaces (UI) y reportes de Power BI",
         ],
       },
       { years: "2023", role: "Tutor de inglés", org: "Colegio Luis Concha Córdoba", kind: "Freelance · Bogotá", points: [] },
       {
-        years: "2021 — 2023", role: "Diseñador gráfico", org: "BICODE", kind: "Tiempo completo · Bogotá",
+        years: "2021 — 2023", role: "Diseñador Gráfico", org: "BICODE", kind: "Tiempo completo · Bogotá",
         points: [
           "Creación de múltiples marcas con su respectivo branding",
           "Diseño y desarrollo de sitios en WordPress",
@@ -104,7 +112,7 @@ const es: Dict = {
         ],
       },
       {
-        years: "2021", role: "Diseñador gráfico", org: "IQ Outsourcing", kind: "Tiempo completo · Bogotá",
+        years: "2021", role: "Diseñador Gráfico Junior", org: "IQ Outsourcing", kind: "Tiempo completo · Bogotá",
         points: [
           "Piezas gráficas para comunicaciones en distintos medios",
           "Desarrollo y diseño de cursos de formación e-learning",
@@ -119,15 +127,12 @@ const es: Dict = {
       { years: "2018", title: "Animación, primer semestre", org: "Universidad Jorge Tadeo Lozano" },
     ],
     certLabel: "Certificaciones",
-    certOrg: "Alura Latam · Oracle Next Education (ONE)",
     certs: [
       { date: "Oct 2023", name: "Oracle Next Education Program F2 T5 Front-end" },
       { date: "Oct 2023", name: "React Training G5 - ONE" },
       { date: "Sep 2023", name: "Front End Training G5 - ONE" },
       { date: "May 2023", name: "Programming Training G5 - ONE" },
     ],
-    langLabel: "Idiomas",
-    langs: "Español nativo · Inglés, lectura y escritura",
     toolsLabel: "Herramientas",
   },
   disciplines: {
@@ -216,13 +221,14 @@ const en: Dict = {
     title: "Where I've worked",
     jobs: [
       {
-        years: "2023 — now", role: "UX & UI Designer", org: "BICODE", kind: "Full-time · Bogotá",
+        years: "2023 — now", role: "Graphic Designer", org: "BICODE", kind: "Full-time · Bogotá",
         points: [
-          "Creation of multiple brands with their respective branding",
-          "Prototyping and mock-up design for websites and applications (UI)",
+          "Motion graphics, video editing and animation for digital campaigns and social media",
+          "Visual and multimedia content creation leveraging generative AI models",
+          "Prototyping, interactive interfaces and agile web development assisted by AI coding tools (Codex, Claude Code)",
+          "Brand creation with comprehensive identity systems and branding guidelines",
           "Design and development of WordPress websites",
-          "Design implementation in Power BI reports",
-          "Design and editing of content for social media",
+          "User interface design (UI) and design implementation in Power BI reports",
         ],
       },
       { years: "2023", role: "English Tutor", org: "Luis Concha Córdoba School", kind: "Freelance · Bogotá", points: [] },
@@ -238,7 +244,7 @@ const en: Dict = {
         ],
       },
       {
-        years: "2021", role: "Graphic Designer", org: "IQ Outsourcing", kind: "Full-time · Bogotá",
+        years: "2021", role: "Junior Graphic Designer", org: "IQ Outsourcing", kind: "Full-time · Bogotá",
         points: [
           "Design of graphic pieces for communications across different media",
           "Development and design of e-learning training courses",
@@ -253,15 +259,12 @@ const en: Dict = {
       { years: "2018", title: "Animation, first semester", org: "Universidad Jorge Tadeo Lozano" },
     ],
     certLabel: "Certifications",
-    certOrg: "Alura Latam · Oracle Next Education (ONE)",
     certs: [
       { date: "Oct 2023", name: "Oracle Next Education Program F2 T5 Front-end" },
       { date: "Oct 2023", name: "React Training G5 - ONE" },
       { date: "Sep 2023", name: "Front End Training G5 - ONE" },
       { date: "May 2023", name: "Programming Training G5 - ONE" },
     ],
-    langLabel: "Languages",
-    langs: "Spanish, native · English, reading and writing",
     toolsLabel: "Tools",
   },
   disciplines: {
