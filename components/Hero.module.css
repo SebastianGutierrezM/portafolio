@@ -41,17 +41,6 @@
   transform-origin: center;
   animation: gIn 1.5s var(--ease) both;
 }
-.portrait {
-  position: absolute;
-  left: 68%;
-  bottom: 0;
-  height: 90%;
-  width: auto;
-  max-width: none;
-  translate: -50% 0;
-  animation: rise 1.2s 0.5s var(--ease) both;
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35));
-}
 .scrim {
   display: none;
 }
@@ -123,9 +112,6 @@
 @keyframes sIn {
   from { opacity: 0; transform: translateX(-22%); }
 }
-@keyframes rise {
-  from { opacity: 0; translate: -50% 5%; }
-}
 @keyframes lineUp {
   from { transform: translateY(108%); }
 }
@@ -164,9 +150,6 @@
     --w: 132vw;
     right: -26vw;
     bottom: 21svh;
-  }
-  .portrait {
-    height: 96%;
   }
   .scrim {
     display: block;
