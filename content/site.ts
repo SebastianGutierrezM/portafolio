@@ -8,8 +8,7 @@ export const isLang = (v: string): v is Lang => (LANGS as readonly string[]).inc
 export const CONTACT = {
   email: "sevargasm@gmail.com",
   whatsappHandle: "@sebas.vargasm",
-  phoneDisplay: "+57 300 702 1081",
-  phoneE164: "573007021081",
+  whatsappUsername: "sebas.vargasm",
   linkedin: "https://www.linkedin.com/in/sebastian-gutierrez-martin/",
   cv: "/cv/Sebastian_Gutierrez_CV.pdf",
   city: "Bogotá, Colombia",

@@ -36,7 +36,7 @@ export default function Contact({ lang }: { lang: Lang }) {
   };
 
   const message = t.message(t.needs.find((n) => n.id === need)!.phrase, t.whens.find((w) => w.id === when)!.phrase);
-  const whatsapp = `https://wa.me/${CONTACT.phoneE164}?text=${encodeURIComponent(message)}`;
+  const whatsapp = `https://wa.me/${CONTACT.whatsappUsername}?text=${encodeURIComponent(message)}`;
   const mail = `mailto:${CONTACT.email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(message)}`;
 
   return (
@@ -85,7 +85,7 @@ export default function Contact({ lang }: { lang: Lang }) {
         <ul className={s.links}>
           <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{t.linkedin}<Arrow /></a></li>
           <li><a href={CONTACT.cv} download>{t.cv}<Arrow down /></a></li>
-          <li><a href={`https://wa.me/${CONTACT.phoneE164}`} target="_blank" rel="noopener noreferrer">WhatsApp: {CONTACT.whatsappHandle}<Arrow /></a></li>
+          <li><a href={`https://wa.me/${CONTACT.whatsappUsername}`} target="_blank" rel="noopener noreferrer">WhatsApp: {CONTACT.whatsappHandle}<Arrow /></a></li>
         </ul>
         <p className={`mono ${s.legal}`}>
           <span>© {new Date().getFullYear()} Sebastián Gutiérrez Martín · {t.rights}</span>
