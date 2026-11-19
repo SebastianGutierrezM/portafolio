@@ -5,3 +5,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 deploy
+
+# CV source copy (the public one is public/cv/)
+/Sebastian_Gutierrez_CV_Brand_Web_Designer.pdf
