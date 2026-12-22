@@ -1,0 +1,52 @@
+# Publica el sitio estático en GitHub Pages en cada push a main.
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Exportar sitio estático
+        run: npm run export
+        env:
+          SITE_URL: https://sgutierrezm.com
+          NEXT_TELEMETRY_DISABLED: 1
+      - name: Ajustes para GitHub Pages
+        run: |
+          rm -f out/.htaccess
+          # GitHub Pages no hace reescrituras: las URLs /en/projects/ se sirven con una copia de /en/proyectos/
+          cp -r out/en/proyectos out/en/projects
+          echo "sgutierrezm.com" > out/CNAME
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
